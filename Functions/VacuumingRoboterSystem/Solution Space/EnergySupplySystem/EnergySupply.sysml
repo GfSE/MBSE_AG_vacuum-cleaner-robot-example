@@ -33,6 +33,7 @@ package energy_supply {
         port stationEnergyInputPort : PowerInOutPort;   // von der Ladestation
         port energyOutputPort : PowerInOutPort;         // an die anderen Subsysteme
         port batteryLevelOutputPort : BatteryLevel;     // an den Controller
+        port stateOfCharge : BatteryStateOfCharge; // state of charge 0..1 (not yet delegated)
 
         part charger : Charger;
         part battery : Battery;
