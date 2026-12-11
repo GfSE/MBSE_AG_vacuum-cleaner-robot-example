@@ -6,10 +6,11 @@ package <VRSRE> VRS_Requirements {
         it shall automatically navigate to the nearest charging station to recharge*/
 
         // subject : <Battery of ProblemSpace>
-        subject : ESS_Bat::Battery;
+        subject : ess_bat::Battery;
 
         //create actor
         actor : VRSA::Battery;
+        actor environment : VRSA::Environment;
         
         
 
@@ -18,7 +19,7 @@ package <VRSRE> VRS_Requirements {
         requirement<'r1.1'> LowBattery_Navigation {
         doc /* The Navigation System shall determine the nearest charging station
                and generate a path to reach it. */
-        subject : Navigation::navigation;
+        subject : NavigationSystem_Navigation::Navigation;
 
         //create actor
         actor : VRSA::NavigationSystem; //falsch?
