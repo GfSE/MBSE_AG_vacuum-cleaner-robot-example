@@ -4,6 +4,7 @@ package ControllerSystem_Controller {
 
     private import ScalarValues::*;
     private import RobotPortDefs::*;
+    private import RobotActionDefs::*;
 
     port def DriverUnitControlPort {
         doc /* Fahrbefehl. Richtung: Controller → Navigation.
@@ -28,6 +29,13 @@ package ControllerSystem_Controller {
 
         // Zur Navigation
         port driverUnitControlOutputPort : DriverUnitControlPort;
+        port driveTaskOutputPort : DriveTask;
+
+        // Von der Navigation
+        port navigationStatusInputPort : ~NavigationStatus;
+
+        // Von der Energieversorgung
+        port batteryLevelInputPort : ~BatteryLevel;
 
         // Zum Saugsystem
         port suctionLevelOutputPort : SuctionLevel;
@@ -38,5 +46,9 @@ package ControllerSystem_Controller {
 
         // Versorgung
         port powerInputPort : ~PowerSignal;
+
+        // Funktionen
+        perform action startCleaning : StartCleaning;
+        perform action systemsCheck : SystemsCheck;
     }
 }
