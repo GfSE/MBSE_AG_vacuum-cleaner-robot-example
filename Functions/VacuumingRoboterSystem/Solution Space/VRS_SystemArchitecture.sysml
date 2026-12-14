@@ -6,15 +6,11 @@ package <VRSSA> VRS_SystemArchitecture{
 
     // Usage of RoboticVacuumCleaner
     part System : RoboticVacuumCleaner{
-        requirement req1 : LowBattery{
-            actor ::> VRSA::Environment;
-        }
-        satisfy req1 by EnergySystem.bat;
+        requirement req1 : LowBattery;
+        satisfy req1 by EnergySystem.battery;
         satisfy req1.LowBattery_Navigation by NavigationSystem;
 
-        use case UC1 : Vacuuming{
-            first StartVacuuming;
-        }
+        use case UC1 : CleanFloor;
 
         //wenn die Satisfy beziehung dem NavigationSystem gehört
         part :>>NavigationSystem {

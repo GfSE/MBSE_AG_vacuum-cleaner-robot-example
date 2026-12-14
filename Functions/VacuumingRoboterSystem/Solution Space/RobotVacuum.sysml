@@ -30,6 +30,11 @@ package 'Robotic Vacuum Cleaner' {
 			supplierPort ::> ControllerSystem.driveTaskOutputPort to
 			consumerPort ::> NavigationSystem.driveTaskInputPort;
 
+		// Delegation Außenports → Saugsystem
+		bind dirtyAirFlowInputPort  = vacuumingSystem.dirtyAirFlowInputPort;
+		bind cleanAirFlowOutputPort = vacuumingSystem.cleanAirFlowOutputPort;
+
+		// Controller → Navigation
 		interface : DriverUnitControlInterface connect
 			supplierPort ::> ControllerSystem.driverUnitControlOutputPort to
 			consumerPort ::> NavigationSystem.driverUnitControlSignalInputPort;
@@ -55,5 +60,10 @@ package 'Robotic Vacuum Cleaner' {
 		interface : BrushRotationLevelInterface connect
 			supplierPort ::> ControllerSystem.brushRotationLevelOutputPort to
 			consumerPort ::> vacuumingSystem.brushRotationLevelInputPort;
+
+		// Saugsystem → Controller
+		interface : FillStateInterface connect
+			supplierPort ::> vacuumingSystem.fillStateOutputPort to
+			consumerPort ::> ControllerSystem.fillStateInputPort;
 	}
 }

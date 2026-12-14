@@ -35,8 +35,10 @@ package ess_processor {
     // Realized through a StateChart which takes inputs from the incoming port
     // and part attribute. Sets the LED color at the outgoing port ledOutputPort.
     exhibit state batteryLevelComputerStates : BatteryLevelComputerStates {
-      in  ref :>> maxBatCap = batteryCapacity; // 'this' would be nice
-      out attribute :>> ledColor = ledOutputPort.color;
+      // Parameters are matched by position: maxBatCap, level, ledColor
+      in  ref :>> maxBatCap = batteryCapacity;
+      in  ref :>> level = batteryLevel;
+      out ref :>> ledColor = ledOutputPort.color;
     }
     
 	}
@@ -48,7 +50,7 @@ package ess_processor {
 	 */
 	state def BatteryLevelComputerStates {
 		in maxBatCap : ISQ::ElectricChargeValue;
-		in batteryLevel : ISQ::ElectricChargeValue;
+		in level : ISQ::ElectricChargeValue;
 		out ledColor : LED_COLOR; // LED color indicating the current charge state
 
 	    first start then lowCharge;
@@ -56,23 +58,23 @@ package ess_processor {
 		state lowCharge {
 			entry assign ledColor := LED_COLOR::RED;
 		}
-        accept when (batteryLevel / maxBatCap) > BLC_BATTERY_LOW_CHARGE_TRESHOLD
+        accept when (level / maxBatCap) > BLC_BATTERY_LOW_CHARGE_TRESHOLD
 		  then mediumCharge;
 		  
 
 		state mediumCharge {
 			entry assign ledColor := LED_COLOR::YELLOW;
 		}
-		accept when (batteryLevel / maxBatCap) <= BLC_BATTERY_LOW_CHARGE_TRESHOLD
+		accept when (level / maxBatCap) <= BLC_BATTERY_LOW_CHARGE_TRESHOLD
 		  then lowCharge;
-        accept when (batteryLevel / maxBatCap) > BLC_BATTERY_HIGH_CHARGE_TRESHOLD
+        accept when (level / maxBatCap) > BLC_BATTERY_HIGH_CHARGE_TRESHOLD
 		  then highCharge;
 		
 		
 		state highCharge {
 			entry assign ledColor := LED_COLOR::GREEN;
 		}
-        accept when (batteryLevel / maxBatCap) <= BLC_BATTERY_HIGH_CHARGE_TRESHOLD
+        accept when (level / maxBatCap) <= BLC_BATTERY_HIGH_CHARGE_TRESHOLD
 		  then mediumCharge;
 
 	
@@ -96,7 +98,7 @@ package ess_processor {
 	/**
 	 * The action IndicateBatterySOC delegates to the calculation CalcBatteryLevel
 	 */
-	action def IndicateBatterySOC{in  energy    : ISQ::ElectricChargeValue;
+	action def IndicateBatterySOC{in  energy    : ISQ::EnergyValue;
 	                              in  nominalBatteryCapacity : ISQ::ElectricChargeValue;
 								  in  nominalBatteryVoltage: ISQ::ElectricPotentialValue;
 								  out batteryIndicatorColor	: LED_COLOR = CalcSOC(energy, nominalBatteryCapacity, nominalBatteryVoltage);

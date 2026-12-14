@@ -1,0 +1,19 @@
+name: Model rules
+
+# Checks the model against the rules in model-rules/GfseModelRules.sysml
+# (ModelingConventions.md and the checkable part of DefinitionOfDone.md)
+# on every push and pull request. See https://github.com/GfSE/sysml-model-rules
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: GfSE/sysml-model-rules@v0.1.0
+        with:
+          model: Functions/VacuumingRoboterSystem
+          rules: model-rules
+          exclude: "*/[Ii]ntegration.sysml"
+          # Report only for now. Raise to "error" once the existing findings are fixed.
+          fail-on: never

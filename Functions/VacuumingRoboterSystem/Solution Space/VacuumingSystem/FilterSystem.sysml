@@ -41,17 +41,17 @@ package vacuuming_system_filter {
         port cleanAirFlowOutputPort : CleanAirFlow;
         port fillStateOutputPort : FillState;
 
-        part filter : Filter;
+        part airFilter : Filter;
         part tank : Tank;
 
         // Delegation Außenports → Innenteile
-        bind dirtyAirFlowInputPort  = filter.dirtyAirFlowInputPort;
-        bind cleanAirFlowOutputPort = filter.cleanAirFlowOutputPort;
+        bind dirtyAirFlowInputPort  = airFilter.dirtyAirFlowInputPort;
+        bind cleanAirFlowOutputPort = airFilter.cleanAirFlowOutputPort;
         bind fillStateOutputPort    = tank.fillStateOutputPort;
 
         // Filter → Tank
         interface : DebrisInterface connect
-            supplierPort ::> filter.debrisOutputPort to
+            supplierPort ::> airFilter.debrisOutputPort to
             consumerPort ::> tank.debrisInputPort;
     }
 }
