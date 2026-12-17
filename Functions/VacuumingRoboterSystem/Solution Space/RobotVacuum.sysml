@@ -44,8 +44,8 @@ package 'Robotic Vacuum Cleaner' {
 			supplierPort ::> vacuumingSystem.fillStateOutputPort to
 			consumerPort ::> ControllerSystem.fillStateInputPort;
 
-		interface : BatteryLevelInterface connect
-			supplierPort ::> EnergySystem.batteryLevelOutputPort to
+		interface : BatteryStateOfChargeInterface connect
+			supplierPort ::> EnergySystem.stateOfCharge to
 			consumerPort ::> ControllerSystem.batteryLevelInputPort;
 
 		interface : NavigationStatusInterface connect

@@ -72,14 +72,6 @@ package RobotPortDefs {
         out attribute driveFault : Boolean;    // Fahrt nicht möglich (z. B. festgefahren)
     }
 
-    // Controller ↔ Energieversorgung
-
-    port def BatteryLevel {
-        doc /* Ladezustand der Batterie, 0 = leer, 1 = voll. Richtung: Energieversorgung → Controller.
-             * Aus Senderperspektive definiert; Empfänger nutzt ~BatteryLevel. */
-        out attribute stateOfCharge : Real;
-    }
-
 
     // Interfaces zwischen den Subsystemen
 
@@ -99,14 +91,6 @@ package RobotPortDefs {
         flow supplierPort.roomCovered to consumerPort.roomCovered;
         flow supplierPort.docked to consumerPort.docked;
         flow supplierPort.driveFault to consumerPort.driveFault;
-    }
-
-    interface def BatteryLevelInterface {
-        doc /* Verbindet den Ladezustand der Energieversorgung mit dem Controller. */
-        end supplierPort : BatteryLevel;
-        end consumerPort : ~BatteryLevel;
-
-        flow supplierPort.stateOfCharge to consumerPort.stateOfCharge;
     }
 
 
