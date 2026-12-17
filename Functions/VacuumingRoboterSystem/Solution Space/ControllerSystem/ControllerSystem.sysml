@@ -35,7 +35,7 @@ package ControllerSystem_Controller {
         port navigationStatusInputPort : ~NavigationStatus;
 
         // Von der Energieversorgung
-        port batteryLevelInputPort : ~BatteryLevel;
+        port batteryLevelInputPort : ~BatteryStateOfCharge;
 
         // Zum Saugsystem
         port suctionLevelOutputPort : SuctionLevel;

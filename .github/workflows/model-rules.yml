@@ -16,4 +16,4 @@ jobs:
           rules: model-rules
           exclude: "*/[Ii]ntegration.sysml"
           # Report only for now. Raise to "error" once the existing findings are fixed.
-          fail-on: never
+          fail-on: error

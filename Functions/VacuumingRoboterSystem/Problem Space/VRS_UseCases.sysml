@@ -24,7 +24,7 @@ package <VRSUC> VRS_UseCases {
         then perform robot.ControllerSystem.systemsCheck;
         then decide;
             if systemsCheck.ready then continueCleaning;
-            else reportError;
+            if not systemsCheck.ready then reportError;
 
         merge continueCleaning;
         then action vacuumFloor {
@@ -49,7 +49,7 @@ package <VRSUC> VRS_UseCases {
         then perform robot.NavigationSystem.returnToDock;
         then decide;
             if vacuumFloor.roomClean then done;
-            else continueCleaning;
+            if not vacuumFloor.roomClean then continueCleaning;
 
         action reportError {
             doc /* Der Roboter meldet dem Nutzer, warum er nicht starten kann. */
