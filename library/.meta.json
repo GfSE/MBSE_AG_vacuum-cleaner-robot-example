@@ -1,0 +1,17 @@
+{
+  "index": {
+    "model_rules": "ModelRules.sysml",
+    "model_rules_testing": "ModelRulesTesting.sysml"
+  },
+  "created": "2026-12-03T16:56:35Z",
+  "checksum": {
+    "ModelRules.sysml": {
+      "value": "",
+      "algorithm": "NONE"
+    },
+    "ModelRulesTesting.sysml": {
+      "value": "",
+      "algorithm": "NONE"
+    }
+  }
+}

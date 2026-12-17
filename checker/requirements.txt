@@ -1,0 +1,3 @@
+# OpenSysML: open-source SysML v2 parser (Apache-2.0). Its Python client
+# downloads the matching, signed sysml-grpc binary from GitHub on first use.
+opensysml==0.13.0

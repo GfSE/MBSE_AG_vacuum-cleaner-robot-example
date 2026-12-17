@@ -1,0 +1,90 @@
+name: SysML model rules
+description: Check a SysML v2 model against the rules written in the model itself.
+author: sysml-model-rules contributors
+branding:
+  icon: check-square
+  color: orange
+
+inputs:
+  model:
+    description: Model files or folders to check, separated by spaces.
+    required: true
+  rules:
+    description: >
+      Your rule files or folders (metadata usages of model_rules::Rule), separated
+      by spaces. The model_rules library itself is added automatically.
+    required: true
+  exclude:
+    description: Globs of files to leave out, separated by spaces.
+    required: false
+    default: ""
+  fail-on:
+    description: Fail the step on findings of this severity or worse (error, warning, info, never).
+    required: false
+    default: error
+  annotate:
+    description: >
+      Which findings become annotations: "changed" (in a pull request, only the
+      files the pull request changes; on other events, all) or "all". GitHub shows
+      at most 10 annotations per kind and step; the summary always lists every finding.
+    required: false
+    default: changed
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Cache the OpenSysML parser binary
+      uses: actions/cache@v4
+      with:
+        path: ~/.opensysml
+        key: opensysml-0.13.0-${{ runner.os }}
+
+    - name: Install checker
+      shell: bash
+      run: pip install -r "$GITHUB_ACTION_PATH/checker/requirements.txt"
+
+    - name: List the files changed in the pull request
+      if: github.event_name == 'pull_request' && inputs.annotate == 'changed'
+      shell: bash
+      env:
+        BASE_REF: ${{ github.base_ref }}
+      run: |
+        # The checkout is the merge commit, so its difference to the base branch
+        # is exactly what the pull request changes. If anything fails, annotate all.
+        if git fetch --no-tags --depth=1 origin "$BASE_REF" \
+           && git diff --name-only FETCH_HEAD HEAD > "$RUNNER_TEMP/model-rules-changed.txt"; then
+          echo "$(wc -l < "$RUNNER_TEMP/model-rules-changed.txt") files changed in this pull request"
+        else
+          echo "::notice title=model rules::could not list the changed files, annotating all findings"
+          rm -f "$RUNNER_TEMP/model-rules-changed.txt"
+        fi
+
+    - name: Check model rules
+      shell: bash
+      env:
+        MODEL: ${{ inputs.model }}
+        RULES: ${{ inputs.rules }}
+        EXCLUDE: ${{ inputs.exclude }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set -f                      # globs are passed to the checker, not expanded here
+        read -ra model <<< "$MODEL"
+        read -ra rules <<< "$RULES"
+        read -ra globs <<< "$EXCLUDE"
+        exclude=()
+        for g in "${globs[@]}"; do exclude+=(--exclude "$g"); done
+        only=()
+        if [ -f "$RUNNER_TEMP/model-rules-changed.txt" ]; then
+          only=(--annotate-only "$RUNNER_TEMP/model-rules-changed.txt")
+        fi
+        python "$GITHUB_ACTION_PATH/checker/check_model_rules.py" "${model[@]}" \
+          --rules "$GITHUB_ACTION_PATH/library" "${rules[@]}" \
+          "${exclude[@]}" "${only[@]}" \
+          --format github \
+          --summary "$GITHUB_STEP_SUMMARY" \
+          --json model-rules-findings.json \
+          --fail-on "$FAIL_ON"

@@ -1,0 +1,32 @@
+name: Release
+
+# Attaches the library as a Sysand package (.kpar) to every published release,
+# so a project can add it with `sysand add --as-remote-kpar <URL>`.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  kpar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the library
+        working-directory: library
+        run: |
+          pip install sysand
+          sysand build
+
+      - name: Attach it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" library/output/*.kpar --clobber

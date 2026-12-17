@@ -1,0 +1,7 @@
+{
+  "name": "sysml-model-rules",
+  "publisher": "GfSE",
+  "version": "0.2.0",
+  "license": "Apache-2.0",
+  "description": "Modeling rules for SysML v2, written in SysML v2: Rule, Waiver, RuleKind, RuleSeverity, RestrictedFeatures, ModelingConvention, and test expectations (ExpectFinding, ExpectNoFinding)."
+}
