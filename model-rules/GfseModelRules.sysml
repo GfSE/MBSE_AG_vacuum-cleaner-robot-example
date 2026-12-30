@@ -148,6 +148,22 @@ package gfse_model_rules {
         :>> source = "model_rules library";
     }
 
+    metadata boundaryPorts : Rule {
+        :>> kind = RuleKind::boundaryPortDelegation;
+        :>> appliesTo = "PartDefinition, PartUsage";
+        :>> severity = RuleSeverity::warning;
+        :>> text = "boundary port '{name}' leads nowhere inside: bind it to the part that handles it";
+        :>> source = "DefinitionOfDone.md, Ports and connections (no dangling ports)";
+    }
+
+    metadata connectedPorts : Rule {
+        :>> kind = RuleKind::connectedPorts;
+        :>> appliesTo = "PartDefinition, PartUsage";
+        :>> severity = RuleSeverity::info;
+        :>> text = "port '{name}' is not connected here: connect it, bind it to the boundary, or waive it";
+        :>> source = "DefinitionOfDone.md, Ports and connections (no dangling ports)";
+    }
+
     // ---------------------------------------------------------------
     // Rules that need judgment: listed for the reviewer
     // ---------------------------------------------------------------
@@ -191,5 +207,7 @@ package gfse_model_rules {
     satisfy noDeadCode by emptyPlaceholders;
     satisfy portsAndConnections by senderPerspective;
     satisfy portsAndConnections by connectionKinds;
+    satisfy portsAndConnections by boundaryPorts;
+    satisfy portsAndConnections by connectedPorts;
     satisfy traceability by requirementTrace;
 }
