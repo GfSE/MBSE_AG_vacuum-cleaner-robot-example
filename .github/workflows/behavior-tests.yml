@@ -1,0 +1,22 @@
+name: Behavior tests
+
+# Runs the verifications in the model with the SysML v2 debugger
+# (https://github.com/GfSE/sysml-debugger) and lists the results in the summary,
+# each with a link to step through it in the browser.
+# Report only for now: a failed test does not block a merge.
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: GfSE/sysml-debugger@v0.1.0
+        continue-on-error: true
+        with:
+          model: Functions/VacuumingRoboterSystem
+          exclude: integration.sysml
+          fail-on: failed
